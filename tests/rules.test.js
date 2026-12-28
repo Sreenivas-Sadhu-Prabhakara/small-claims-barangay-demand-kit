@@ -405,6 +405,13 @@
   falsy("lender venue", "and not on the last day before", lenderWarning("2026-12-11").indexOf("complete set of books") >= 0);
   falsy("lender venue", "no lender warning for a non-lender",
         CLAIMS.assess(base(), "2026-12-12").warnings.join(" ").indexOf("Lenders and banks") >= 0);
+  /* Rule IV s.5 is a small claims rule: a lender suing above the ceiling is
+     under the regular venue rules, where a venue clause may still bind. */
+  [[1000000, true], [1000000.01, false], [1500000, false], [2500000, false]].forEach(function (row) {
+    var shown = CLAIMS.assess(base({ lendingOrBanking: true, principalPHP: row[0] }), "2026-12-29").warnings
+      .some(function (w) { return /^Lenders and banks/.test(w); });
+    check("lender venue", "lender warning at PHP " + row[0] + (row[1] ? " (small claim)" : " (not a small claim)"), shown, row[1]);
+  });
 
   truthy("lawyers", "the bar is stated as a warning on a small claim",
          CLAIMS.assess(base(), TODAY).warnings.join(" ").indexOf("No lawyer may appear") >= 0);

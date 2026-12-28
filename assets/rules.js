@@ -1026,7 +1026,8 @@
              "). Barangay proceedings interrupt prescription by at most " + KP_PERIODS.prescriptionInterruptMaxDays + " days.");
     }
 
-    if (f.lendingOrBanking) {
+    /* Rule IV is the small claims rule: above the ceiling the regular venue rules apply. */
+    if (f.lendingOrBanking && forumInfo.forum.id === "SMALL_CLAIMS") {
       var sinceAmend = daysBetween(LENDER_VENUE_AMENDMENT.effective, today);
       var amendCite = " (Supreme Court resolution of 4 November 2026 amending A.M. No. 08-8-7-SC, as reported in the press; the resolution text was not checked by this tool, so confirm with the Clerk of Court)";
       w.push("Lenders and banks pay the regular rate of filing fees, not the small claims rate, and must file where the defendant resides or holds business if they have a branch there. " +
