@@ -29,7 +29,9 @@
  *     This module's exception table follows that numbering, because that is the
  *     list a first-level judge checks a complaint against.
  *   - Rules on Expedited Procedures in the First Level Courts, A.M. No. 08-8-7-SC,
- *     effective 11 April 2022.
+ *     effective 11 April 2022, as amended by the Supreme Court en banc Resolution
+ *     of 4 November 2026 (in force 12 December 2026; known here from press
+ *     reports only, see LENDER_VENUE_AMENDMENT).
  *       Rule I   A(1)(b) summary procedure ceiling; A(2) definition of a small claim
  *       Rule II  s.2(a) a motion to dismiss is allowed for failure to comply with
  *                barangay conciliation
@@ -130,6 +132,23 @@
     freeClaimsPerYear: 5,
     misrepresentedServiceFinePHP: 5000, /* s.12(e) */
     docketFeeRule: "Rule 141 of the Revised Rules of Court, assessed by the Office of the Clerk of Court on the amount claimed"
+  };
+
+  /* Small claims filed by a lender: Rule IV, s.5 (venue) and s.3 (what a branch
+     is), as amended by the Supreme Court en banc Resolution of 4 November 2026,
+     posted 27 November 2026, in force 15 calendar days later. Read from press
+     reports only: the resolution itself was not found, so treat as unverified.
+     Before the effective date the venue rule already applied, but its text did
+     not expressly override a venue clause in the loan papers. */
+  var LENDER_VENUE_AMENDMENT = {
+    issuance: "Resolution of the Supreme Court en banc of 4 November 2026, amending A.M. No. 08-8-7-SC",
+    provision: "Rule IV, Sections 3 and 5",
+    resolutionDated: "2026-11-04",
+    effective: "2026-12-12",
+    authority: "Supreme Court of the Philippines",
+    resolutionTextRead: false,
+    lastCheckedOn: "2026-12-29",
+    sourceUrl: "https://tribune.net.ph/2026/12/03/sc-requires-banks-lenders-to-file-claims-in-borrowers-locality"
   };
 
   /* Prescriptive periods for a collection suit, Civil Code of the Philippines. */
@@ -976,7 +995,7 @@
    * 10. WARNINGS — the traps that get DIY filings thrown out
    * ================================================================== */
 
-  function warningsFor(f, conc, forumInfo, pres) {
+  function warningsFor(f, conc, forumInfo, pres, today) {
     var w = [];
 
     var typed = sameLGU(f.claimantCity, f.debtorCity);
@@ -1008,7 +1027,12 @@
     }
 
     if (f.lendingOrBanking) {
-      w.push("Lenders and banks pay the regular rate of filing fees, not the small claims rate, and must file where the defendant resides or holds business if they have a branch there.");
+      var sinceAmend = daysBetween(LENDER_VENUE_AMENDMENT.effective, today);
+      var amendCite = " (Supreme Court resolution of 4 November 2026 amending A.M. No. 08-8-7-SC, as reported in the press; the resolution text was not checked by this tool, so confirm with the Clerk of Court)";
+      w.push("Lenders and banks pay the regular rate of filing fees, not the small claims rate, and must file where the defendant resides or holds business if they have a branch there. " +
+             (sinceAmend !== null && sinceAmend >= 0
+               ? "Since " + longDate(LENDER_VENUE_AMENDMENT.effective) + " a clause in your loan papers naming another court does not change this, and a branch means a permanent office in the Philippines, other than your head office, where you do your authorised business and keep a complete set of books and records" + amendCite + "."
+               : "From " + longDate(LENDER_VENUE_AMENDMENT.effective) + " a clause in your loan papers naming another court does not change this; before that date the rule did not say so expressly" + amendCite + "."));
     }
 
     if (conc.optionalAcrossLGUs) {
@@ -1045,7 +1069,7 @@
       prescription: pres,
       steps: stepsFor(f, conc, forumInfo),
       attachments: attachmentsFor(f, conc, forumInfo),
-      warnings: warningsFor(f, conc, forumInfo, pres),
+      warnings: warningsFor(f, conc, forumInfo, pres, today),
       /* An invariant, asserted in the tests: this tool only ever writes text. */
       transmits: false
     };
@@ -1361,6 +1385,7 @@
     SMALL_CLAIMS_CEILING: SMALL_CLAIMS_CEILING,
     SUMMARY_PROCEDURE_CEILING_PHP: SUMMARY_PROCEDURE_CEILING_PHP,
     SUMMARY_PROCEDURE_CEILING: SUMMARY_PROCEDURE_CEILING,
+    LENDER_VENUE_AMENDMENT: LENDER_VENUE_AMENDMENT,
     KP_PERIODS: KP_PERIODS,
     KP_CRIMINAL_LIMITS: KP_CRIMINAL_LIMITS,
     SMALL_CLAIMS_STEPS: SMALL_CLAIMS_STEPS,

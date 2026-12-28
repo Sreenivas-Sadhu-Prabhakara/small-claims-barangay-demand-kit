@@ -4,6 +4,8 @@ A single-page tool for Philippine micro and small businesses chasing unpaid invo
 
 Open `index.html`. Nothing is installed, nothing is uploaded, nothing is stored.
 
+It is part of [Open MSME](https://sreenivas-sadhu-prabhakara.github.io/openmsme/), a catalog of open-source tools for micro and small businesses in India and the Philippines.
+
 ## What it does
 
 1. **Decides the procedural gate.** Under the Katarungang Pambarangay Law, conciliation before the lupon is a *pre-condition* to filing in court when the parties actually reside in the same city or municipality. A complaint that needed that referral and does not show compliance is dismissed. The tool applies the statutory exceptions one by one and tells you which path your facts fall on **before** it generates anything.
@@ -18,7 +20,8 @@ Owners of micro and small businesses, their collection staff, and paralegals, ha
 
 - **Katarungang Pambarangay Law** — Republic Act No. 7160 (Local Government Code of 1991), Sections 399 to 422, Chapter VII, Title I, Book III. Sections 408 (authority and exceptions), 409 (venue), 410 (procedure and the 60-day interruption of prescription), 412 (conciliation as a pre-condition, and direct recourse), 415 (parties appear in person without counsel), 416 to 418 (effect, execution and repudiation of a settlement).
 - **Supreme Court Administrative Circular No. 14-93**, 15 July 1993 — the court's own twelve-item list of disputes excepted from prior barangay conciliation. The tool's exception table follows that numbering, because that list is what a first-level judge checks a complaint against.
-- **Rules on Expedited Procedures in the First Level Courts** — A.M. No. 08-8-7-SC, effective 11 April 2022. Rule I (coverage and the ceilings), Rule II s.2(a), Rule III s.2 (the statement of compliance, and dismissal without it), Rule IV (the small claims procedure: the ceiling, commencement and attachments, affidavits, fees, grounds for outright dismissal, summons, response, appearance, the bar on attorneys, the 24-hour decision).
+- **Rules on Expedited Procedures in the First Level Courts** — A.M. No. 08-8-7-SC, effective 11 April 2022, as amended by the Supreme Court en banc Resolution of 4 November 2026 (in force 12 December 2026). Rule I (coverage and the ceilings), Rule II s.2(a), Rule III s.2 (the statement of compliance, and dismissal without it), Rule IV (the small claims procedure: the ceiling, commencement and attachments, affidavits, fees, grounds for outright dismissal, summons, response, appearance, the bar on attorneys, the 24-hour decision).
+- **Lender venue, as amended** — Rule IV, Sections 3 and 5 as amended by the Resolution of 4 November 2026, in force 12 December 2026: a bank, lending company or similar business files a small claim where the defendant lives or does business if it has a branch there, even if the loan papers name another place; a branch is a permanent office other than the head office that keeps a complete set of books and records. Source: press reports only, <https://tribune.net.ph/2026/12/03/sc-requires-banks-lenders-to-file-claims-in-borrowers-locality> (3 December 2026, checked 29 December 2026); the resolution itself was not found. The tool shows this as a warning, worded by the date of use, and marks it as press-reported. The constant is `LENDER_VENUE_AMENDMENT`.
 - **Republic Act No. 11576** (2021) — first-level court civil jurisdiction.
 - **Civil Code of the Philippines** — Articles 1144 and 1145 (prescriptive periods) and 1169 (delay runs from demand).
 
@@ -28,7 +31,7 @@ Every figure sits in one named constant in `assets/rules.js`, with the issuance 
 
 The small claims ceiling in this tool is **₱1,000,000.00**, exclusive of interest and costs, from Rule IV, Section 1 of A.M. No. 08-8-7-SC, effective 11 April 2022, on the authority of the Supreme Court of the Philippines.
 
-**Treat it as indicative.** That figure has been raised four times — it began at ₱100,000 and passed through ₱200,000, ₱300,000 and ₱400,000 — and a single en banc resolution can move it again without any change in statute. We checked it on 24 November 2026 against the Supreme Court's published text of A.M. No. 08-8-7-SC and found no later amendment; secondary commentary on the point is inconsistent and some of it is stale. Absence of a find is not proof of absence. Confirm the current ceiling with the Office of the Clerk of Court before you file. If it has moved, update the one constant and the whole tool follows.
+**Treat it as indicative.** That figure has been raised four times — it began at ₱100,000 and passed through ₱200,000, ₱300,000 and ₱400,000 — and a single en banc resolution can move it again without any change in statute. We checked it on 24 November 2026 against the Supreme Court's published text of A.M. No. 08-8-7-SC and found no later amendment; secondary commentary on the point is inconsistent and some of it is stale. Absence of a find is not proof of absence. The Court has since amended these Rules by a Resolution of 4 November 2026, in force 12 December 2026. The press reports we read (we could not find the resolution itself) name no change to the ceiling, the fees or the barangay step, so the figure here is unchanged — but it has not been checked against the amended text. Confirm the current ceiling with the Office of the Clerk of Court before you file. If it has moved, update the one constant and the whole tool follows.
 
 ## Scope and accuracy
 

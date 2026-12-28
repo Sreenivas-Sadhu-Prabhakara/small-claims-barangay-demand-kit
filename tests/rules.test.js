@@ -385,6 +385,27 @@
         CLAIMS.assess(base({ principalPHP: 0 }), TODAY).warnings.join(" ").indexOf("No lawyer may appear") >= 0);
   falsy("lawyers", "nor is a court track named on a blank form",
         CLAIMS.assess(base({ principalPHP: 0 }), TODAY).steps.some(function (s) { return /^File under/.test(s.title); }));
+  /* Lender venue: the 4 November 2026 amendment, in force 12 December 2026.
+     The wording is picked by the assessment date; the duty to file where the
+     defendant lives (if you have a branch there) holds on both sides. */
+  check("lender venue", "amendment effective date", CLAIMS.LENDER_VENUE_AMENDMENT.effective, "2026-12-12");
+  check("lender venue", "resolution text not read: stays flagged", CLAIMS.LENDER_VENUE_AMENDMENT.resolutionTextRead, false);
+  function lenderWarning(day) {
+    return CLAIMS.assess(base({ lendingOrBanking: true }), day).warnings
+      .filter(function (w) { return /^Lenders and banks/.test(w); })[0] || "";
+  }
+  [["2026-12-11", "From December 12, 2026"], ["2026-12-12", "Since December 12, 2026"],
+   ["2027-03-01", "Since December 12, 2026"], [undefined, "From December 12, 2026"]].forEach(function (row) {
+    var w = lenderWarning(row[0]);
+    truthy("lender venue", "on " + row[0] + " the warning reads '" + row[1] + "'", w.indexOf(row[1]) >= 0);
+    truthy("lender venue", "on " + row[0] + " the branch rule is still stated", w.indexOf("if they have a branch there") >= 0);
+    truthy("lender venue", "on " + row[0] + " the press-only source is admitted", w.indexOf("as reported in the press") >= 0);
+  });
+  truthy("lender venue", "the branch definition appears from the first day", lenderWarning("2026-12-12").indexOf("complete set of books") >= 0);
+  falsy("lender venue", "and not on the last day before", lenderWarning("2026-12-11").indexOf("complete set of books") >= 0);
+  falsy("lender venue", "no lender warning for a non-lender",
+        CLAIMS.assess(base(), "2026-12-12").warnings.join(" ").indexOf("Lenders and banks") >= 0);
+
   truthy("lawyers", "the bar is stated as a warning on a small claim",
          CLAIMS.assess(base(), TODAY).warnings.join(" ").indexOf("No lawyer may appear") >= 0);
   truthy("lawyers", "the barangay stage says parties appear in person",
@@ -736,5 +757,12 @@
     });
     console.log("\n" + results.length + " assertions, " + fails.length + " failing");
     if (typeof process !== "undefined") { process.exitCode = fails.length ? 1 : 0; }
+    /* Under `node --test`, report each group as its own test as well. */
+    var nodeTest = require("node:test"), assert = require("node:assert");
+    groups.forEach(function (g) {
+      nodeTest(g, function () {
+        assert.deepStrictEqual(results.filter(function (r) { return r.group === g && !r.pass; }), []);
+      });
+    });
   }
 })();
